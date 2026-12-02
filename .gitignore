@@ -1,0 +1,5 @@
+# Prometheus local storage - time series database (TSDB)
+data/
+
+# Prometheus binary
+prometheus
