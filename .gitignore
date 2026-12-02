@@ -3,3 +3,6 @@ data/
 
 # Prometheus binary
 prometheus
+
+# Dependency directories
+node_modules/
