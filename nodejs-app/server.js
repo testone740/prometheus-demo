@@ -1,6 +1,10 @@
 import express from 'express';
 import * as promClient from '@prometheus-io/client';
-import { httpRequestCounter } from './metrics/index.js';
+import {
+  httpRequestCounter,
+  httpActiveConnections,
+  httpRequestDuration,
+} from './metrics/index.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -10,8 +14,19 @@ app.use((req, res, next) => {
   console.log('===> Current time:', new Date().toLocaleString());
   console.log('===> Request path:', req.path);
 
+  httpActiveConnections.inc();
+
+  const start = Date.now();
+
   res.on('finish', () => {
     httpRequestCounter.labels(req.method, req.path, res.statusCode).inc(1);
+
+    httpActiveConnections.dec();
+
+    const duration = (Date.now() - start) / 1000;
+    httpRequestDuration
+      .labels(req.method, req.route?.path || req.path, res.statusCode)
+      .observe(duration);
   });
 
   console.log('\n');
