@@ -76,3 +76,17 @@ curl http://localhost:3000
 curl http://localhost:3000/api/hello
 curl http://localhost:3000/metrics | head -50
 ```
+
+### Grafana Standalone Binary
+
+```sh
+curl -O https://dl.grafana.com/grafana-enterprise/release/13.3.2/grafana-enterprise_13.3.2_44555861735_darwin_arm64.tar.gz
+tar -zxvf grafana-enterprise_13.3.2_44555861735_darwin_arm64.tar.gz
+
+cd grafana-*/
+./bin/grafana server
+
+Note: If you have an app running on port 3000, set grafana port to 3001 (`http_port = 3001`) in **defaults.ini** file.
+
+http://localhost:3001
+```

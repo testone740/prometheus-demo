@@ -1,6 +1,7 @@
 import express from 'express';
 import * as promClient from '@prometheus-io/client';
 import {
+  collectDefaultMetrics,
   httpRequestCounter,
   httpActiveConnections,
   httpRequestDuration,
@@ -8,6 +9,8 @@ import {
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+collectDefaultMetrics();
 
 // Middleware to track requests
 app.use((req, res, next) => {

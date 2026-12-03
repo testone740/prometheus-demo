@@ -6,3 +6,6 @@ prometheus
 
 # Dependency directories
 node_modules/
+
+# Grafana standalone binary directory
+grafana-*/
